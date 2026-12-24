@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>Archive</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400&display=swap">
+
+    <link rel="stylesheet" href="style.css?v=looper6">
+    <script src="script.js?v=looper6" defer></script>
+    <script src="physics.js?v=word-survival1" defer></script>
+    <script src="words.js" defer></script>
+    <script src="game.js?v=looper6" defer></script>
+    <script src="looper.js?v=looper6" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="sources.js" defer></script>
+</head>
+
+<body>
+<div class="app awaiting-entry" id="app">
+    <button id="entryGate" class="entry-gate" type="button" aria-label="Press anywhere to begin"><span class="entry-prompt rainbow-text">PRESS ANYWHERE TO BEGIN</span></button>
+
+    <canvas id="boidCanvas" aria-hidden="true"></canvas>
+    <canvas id="settingsParticleCanvas" aria-hidden="true"></canvas>
+    <div class="center-fade" aria-hidden="true"></div>
+
+    <div class="corner rainbow-text">ARCHIVE // 001</div>
+    <div class="status rainbow-text" id="status">* ONLINE *</div>
+
+    <main class="stage" id="stage">
+        <span class="orbit-mark mark-one"></span>
+        <span class="orbit-mark mark-two"></span>
+        <span class="orbit-mark mark-three"></span>
+        <span class="orbit-mark mark-four"></span>
+
+        <h1 class="title rainbow-text" id="title">ARCHIVE</h1>
+        <div class="scramble-line rainbow-text" id="scrambleLine">EXPLORE THE COLLECTION</div>
+        <div class="center-hover-zone" id="centerHoverZone"></div>
+        
+<button
+    class="social-center-close"
+    id="socialCenterClose"
+    type="button"
+    aria-label="Close more menu"
+    aria-hidden="true"
+    tabindex="-1"
+>
+    <span class="social-center-x" aria-hidden="true">×</span>
+</button>
+
+        <div class="poetry-field" id="poetryField" aria-hidden="true"></div>
+
+        <button class="orbit-button button-one" data-label="SPOTIFY" id="spotifyButton" type="button" aria-label="Open Spotify (new tab)">
+            <span class="scrambled" aria-hidden="true"></span>
+            <span class="real-label spotify-label" aria-hidden="true"><span class="social-glyph spotify-glyph"></span></span>
+        </button>
+        <button class="orbit-button button-three" data-label="MORE" id="socialButton" type="button" aria-label="More navigation" aria-expanded="false" aria-controls="moreLinks">
+            <span class="scrambled" aria-hidden="true"></span>
+            <span class="real-label">MORE</span>
+        </button>
+
+        <div class="social-links more-links" id="moreLinks" role="group" aria-label="More navigation" hidden inert aria-hidden="true">
+            <button class="social-icon social-instagram" style="--social-i:0" id="gameMenuButton" type="button" aria-expanded="false" aria-controls="gameLinks"><span class="rainbow-text">GAMES</span></button>
+            <button class="social-icon social-tiktok" style="--social-i:1" id="mediaButton" type="button" aria-haspopup="dialog" aria-controls="mediaOverlay"><span class="rainbow-text">MEDIA</span></button>
+            <button class="social-icon social-twitter" style="--social-i:2" id="videoButton" type="button" aria-haspopup="dialog" aria-controls="videoOverlay"><span class="rainbow-text">VIDEO</span></button>
+        </div>
+
+        <div class="social-links game-links" id="gameLinks" role="group" aria-label="Games" hidden inert aria-hidden="true">
+            <button class="social-icon social-instagram game-choice" id="gameSlotWords" style="--social-i:0" type="button" aria-label="Word Survival"><span class="game-letter-glyph rainbow-text" aria-hidden="true">Aa↓</span></button>
+            <button class="social-icon social-tiktok game-choice" id="gameSlotLooper" style="--social-i:1" type="button" aria-label="Microphone looper"><span class="social-glyph game-signal-glyph" aria-hidden="true"></span></button>
+            <button class="social-icon social-twitter game-choice" id="gameSlotMystery" style="--social-i:2" type="button" aria-label="Mystery game — coming soon"><span class="game-letter-glyph game-question-glyph rainbow-text" aria-hidden="true">?</span></button>
+        </div>
+
+<!-- =====================================================
+     SOCIAL MEDIA POST BUTTONS
+
+     Add and edit post URLs in script.js under:
+     SOCIAL_POST_LINKS
+
+     Each icon opens a shuffled post from its own platform.
+===================================================== -->
+
+<div class="social-links"
+     id="socialLinks" hidden inert aria-hidden="true"
+     role="group"
+     aria-label="Social media links">
+
+    <!-- INSTAGRAM -->
+    <a class="social-icon social-instagram"
+       style="--social-i:0"
+       data-network="INSTAGRAM"
+       aria-label="Random Instagram post"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span class="social-glyph" aria-hidden="true"></span>
+        <span class="social-name rainbow-text"
+              aria-hidden="true">INSTAGRAM</span>
+    </a>
+
+    <!-- X / TWITTER -->
+    <a class="social-icon social-twitter"
+       style="--social-i:1"
+       data-network="TWITTER"
+       aria-label="Random X post"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span class="social-glyph" aria-hidden="true"></span>
+        <span class="social-name rainbow-text"
+              aria-hidden="true">X</span>
+    </a>
+
+    <!-- TIKTOK -->
+    <a class="social-icon social-tiktok"
+       style="--social-i:2"
+       data-network="TIKTOK"
+       aria-label="Random TikTok post"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span class="social-glyph" aria-hidden="true"></span>
+        <span class="social-name rainbow-text"
+              aria-hidden="true">TIKTOK</span>
+    </a>
+
+</div>
+
+    </main>
+
+    <div class="bottom-scramble rainbow-text" id="bottomScramble">
+        01001101 * $ # 01001001
+    </div>
+
+    <!-- Media keeps the original audio, reading, word physics, and settings accessible. -->
+    <section class="media-overlay" id="mediaOverlay" role="dialog" aria-modal="true" aria-labelledby="mediaTitle" aria-hidden="true" inert>
+        <button id="closeMedia" class="media-close rainbow-text" type="button" aria-label="Back to more menu">×</button>
+        <div class="media-menu">
+            <h2 id="mediaTitle" class="rainbow-text">MEDIA</h2>
+            <button class="rainbow-text" id="musicButton" type="button">MUSIC</button>
+            <button class="rainbow-text" id="sourcesButton" type="button">READ / ARTWORKS</button>
+            <button class="rainbow-text" id="wordButton" type="button">WORDS</button>
+            <button class="rainbow-text" id="socialsButton" type="button" aria-controls="socialLinks">LINKS</button>
+            <button class="rainbow-text" id="settingsButton" type="button">SETTINGS</button>
+        </div>
+    </section>
+
+    <!-- Music: the ribbon itself is drawn on the particle canvas.
+         This layer only holds the controls underneath it. -->
+    <div class="music-overlay" id="musicOverlay" aria-hidden="true">
+        <button class="close-music rainbow-text" id="closeMusic" type="button" aria-label="Close music">×</button>
+
+        <section class="music-panel" id="musicPanel" role="dialog" aria-modal="true" aria-labelledby="musicNow" tabindex="-1">
+
+            <p class="music-eyebrow rainbow-text">DIDACTIC-SWARM // AUDIO</p>
+            <h2 class="music-now rainbow-text" id="musicNow">NO SIGNAL</h2>
+
+            <div class="music-controls">
+                <button class="music-btn rainbow-text" id="prevTrack" type="button" aria-label="Previous track">◀◀</button>
+                <button class="music-btn music-play rainbow-text" id="playToggle" type="button" aria-label="Play">▶</button>
+                <button class="music-btn rainbow-text" id="nextTrack" type="button" aria-label="Next track">▶▶</button>
+            </div>
+
+            <div class="music-seek">
+                <span id="timeCurrent">0:00</span>
+                <input id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+                <span id="timeTotal">0:00</span>
+            </div>
+
+            <div class="music-seek music-volume">
+                <span>VOL</span>
+                <input id="volumeBar" type="range" min="0" max="100" value="80" step="1" aria-label="Volume">
+                <span id="volumeValue">80</span>
+            </div>
+
+            <ul class="playlist" id="playlist"></ul>
+
+            <div class="music-footer">
+                <span id="musicStatus" aria-live="polite">READY</span>
+                <button class="add-file" id="addFileButton" type="button">+ ADD FILE</button>
+                <input id="addFileInput" type="file" accept="audio/*" multiple hidden>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- Word survival: falling-word game using the Words page physics -->
+    <div class="game-overlay" id="gameOverlay" aria-hidden="true" inert>
+      <div class="game-home" id="gameHome">
+        <button class="game-launch" id="gamePlay" type="button">PLAY</button>
+        <button class="game-home-back" id="gameHomeBack" type="button">← GAMES</button>
+      </div>
+      <div class="game-session" id="gameSession" hidden>
+        <header class="game-toolbar">
+          <button id="gameBack" type="button">← GAMES</button>
+          <span id="gameRound">TIME 0:00</span><span id="gameScore">SCORE 0</span><span id="gameSpeed">SPEED 1</span>
+          <button id="gamePause" type="button">PAUSE</button>
+          <button id="gameSettingsButton" type="button" aria-label="Game settings">⚙</button>
+        </header>
+        <div class="game-message" id="gameMessage" aria-live="polite">TAP ANY WORD ONCE · HOLD TO GRAB AND THROW</div>
+        <div class="game-arena-layout"><div class="game-board-shell"><div class="game-board" id="gameField" aria-label="Falling word play area"></div><div class="game-danger-line" aria-hidden="true"></div></div></div>
+        <div class="game-meter-row"><span>PILE</span><div class="game-progress" role="meter" aria-label="Pile fullness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gameMeter"><div id="gameProgressFill"></div></div><span id="gameFillLabel">0%</span></div>
+      </div>
+      <div class="game-modal game-instructions" id="gameInstructions" hidden><h2>HOW TO PLAY</h2><p>Words fall, bounce and pile up. Grab a word anywhere to make it dangle, swing it around or throw it.</p><p>Tap or click any word once to clear it. Each cleared word earns one point. The words fall faster and arrive more often the longer you survive.</p><p>Keep the pile below the line near the top. When the page fills up, the game ends.</p><button id="gameBegin" type="button">START GAME</button><button id="gameInstructionsBack" type="button">BACK</button></div>
+      <div class="game-modal" id="gamePaused" hidden><h2>PAUSED</h2><button id="gameResume" type="button">RESUME</button><button id="gamePauseMenu" type="button">GAMES</button></div>
+      <div class="game-modal" id="gameEnd" hidden><h2 id="gameEndTitle">FINISH</h2><p id="gameFinalScore"></p><button id="gameReplay" type="button">PLAY AGAIN</button><button id="gameEndMenu" type="button">GAMES</button></div>
+      <div class="game-modal game-options" id="gameOptions" hidden>
+        <h2>GAME SETTINGS</h2>
+        <label>LANGUAGE <select id="gameLanguage"><option value="en">ENGLISH</option><option value="es">ESPAÑOL</option><option value="fr">FRANÇAIS</option></select></label>
+        <label>FONT <select id="gameFont"><option value="mono">MONOSPACE</option><option value="sans">SANS SERIF</option><option value="serif">SERIF</option></select></label>
+        <label>WORD COLOR <input type="color" id="gameWordColor" value="#ffffff"></label>
+        <label>BOARD COLOR <input type="color" id="gameBoardColor" value="#080b12"></label>
+        <label>GRAB GLOW <select id="gameBorder"><option value="rainbow">ANIMATED RAINBOW</option><option value="white">WHITE</option><option value="cyan">CYAN</option></select></label>
+        <button id="gameSettingsDone" type="button">DONE</button>
+      </div>
+    </div>
+
+    <!-- Microphone looper: all recordings stay in memory on this device. -->
+    <section class="looper-overlay" id="looperOverlay" role="dialog" aria-modal="true" aria-labelledby="looperTitle" aria-hidden="true" inert>
+      <header class="looper-header">
+        <button id="looperClose" class="rainbow-text" type="button" aria-label="Back to games">← GAMES</button>
+        <h2 id="looperTitle" class="rainbow-text">LOOPER</h2>
+        <span id="looperCount">0 DUBS</span>
+      </header>
+      <div class="looper-visual">
+        <div class="looper-band-labels" aria-hidden="true"><span>LOW</span><span>MID</span><span>HIGH</span></div>
+        <div class="looper-strands"><canvas id="looperCanvas" aria-hidden="true"></canvas></div>
+        <div class="looper-eq">
+          <label class="looper-knob"><span class="looper-dial"><span class="looper-dial-needle"></span><input id="looperLow" type="range" min="-18" max="12" value="0" step="1" aria-label="Low frequency gain in decibels" aria-valuetext="0 dB"></span><output id="looperLowValue" for="looperLow">0 dB</output></label>
+          <label class="looper-knob"><span class="looper-dial"><span class="looper-dial-needle"></span><input id="looperMid" type="range" min="-18" max="12" value="0" step="1" aria-label="Mid frequency gain in decibels" aria-valuetext="0 dB"></span><output id="looperMidValue" for="looperMid">0 dB</output></label>
+          <label class="looper-knob"><span class="looper-dial"><span class="looper-dial-needle"></span><input id="looperHigh" type="range" min="-18" max="12" value="0" step="1" aria-label="High frequency gain in decibels" aria-valuetext="0 dB"></span><output id="looperHighValue" for="looperHigh">0 dB</output></label>
+        </div>
+      </div>
+      <div class="looper-controls">
+        <div class="looper-status" id="looperStatus" role="status" aria-live="polite">PRESS RECORD TO BEGIN</div>
+        <button id="looperRecord" class="rainbow-text looper-record" type="button">● RECORD LOOP</button>
+        <div class="looper-delete">
+          <button id="looperUndo" type="button" class="rainbow-text" disabled>UNDO LAST DUB</button>
+          <button id="looperClear" type="button" class="rainbow-text" disabled>CLEAR ALL</button>
+        </div>
+        <p class="looper-note">Headphones recommended · recordings stay on this device.</p>
+      </div>
+    </section>
+
+    <!-- Words: type a word, it falls, drag it to read its etymology -->
+    <div class="word-overlay" id="wordOverlay" aria-hidden="true">
+        <button class="close-word rainbow-text" id="closeWord" type="button" aria-label="Close words">×</button>
+        <button class="word-clear rainbow-text" id="wordClear" type="button">CLEAR</button>
+
+        <!-- falling words live in here -->
+        <div class="word-field" id="wordField"></div>
+
+        <section class="word-panel" id="wordPanel" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+            <p class="word-eyebrow rainbow-text" id="wordTitle">DIDACTIC-SWARM // LEXICON</p>
+
+            <div class="word-search" id="wordSearch">
+                <input id="wordInput" type="text" maxlength="28" placeholder="type a word" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a word and press enter">
+            </div>
+
+            <div class="word-instructions"><strong>HOW TO PLAY</strong><p>Type a single word and press ENTER to drop it into the room. Add more words to build a bouncing pile. Grab a word with your mouse or finger, drag it around, and release while moving to throw it. Words tumble, rotate and collide. Hold a word to explore its definition and history. CLEAR removes the pile.</p><label for="wordLanguage"><span class="ui-icon" aria-hidden="true">◎</span> DICTIONARY LANGUAGE</label><select id="wordLanguage"><option value="en">English</option><option value="ht">Kreyòl ayisyen</option><option value="jam">Jamaican Patwa</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="sw">Kiswahili</option></select></div>
+
+            <div class="word-ety" id="wordEty" aria-live="polite">
+                <div class="word-ety-head">
+                    <span class="word-ety-word rainbow-text" id="wordEtyWord"></span>
+                    <span class="word-ety-meta" id="wordEtyMeta"></span>
+                </div>
+                <p class="word-ety-meaning" id="wordEtyMeaning"></p>
+                <p class="word-ety-label" id="wordEtyLabel"></p>
+                <p class="word-ety-body" id="wordEtyBody"></p>
+                <p class="word-ety-source" id="wordEtySource"></p>
+            </div>
+        </section>
+    </div>
+
+
+
+    <div class="sources-overlay" id="sourcesOverlay" aria-hidden="true">
+      <header class="sources-header"><div><p class="sources-kicker rainbow-text">ARCHIVES // READING & RESEARCH</p><h2 class="rainbow-text">SOURCES</h2></div><button id="closeSources" aria-label="Close sources">×</button></header>
+      <div class="sources-layout">
+        <aside class="sources-sidebar"><label for="sourceSearch"><span class="ui-icon" aria-hidden="true">⌕</span> SEARCH SOURCES / TEXT</label><input id="sourceSearch" placeholder="Search titles or extracted text" type="search"/><button id="flashTab" class="source-tab" type="button" aria-expanded="false"><span class="ui-icon" aria-hidden="true">▤</span> ARTWORKS / SOURCES</button><div id="flashTabPanel" class="source-tab-panel" hidden><div id="sourceList" class="source-list"></div></div><label class="source-add" for="sourceUpload"><span class="ui-icon" aria-hidden="true">⊕</span> ADD PDF / PNG / JPG / TEXT</label><input id="sourceUpload" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.svg,.tif,.tiff,.txt,application/pdf,image/*,text/plain" multiple hidden/><p class="source-note">Add files from your devices' storage.   Click "recognize image text" to isolate text in images, PDFSs, books, etc.     Double-click to select and drag a word.     The definitions and etemology can be seen on the bottom of the word box.</p></aside>
+        <main class="source-main"><div class="source-toolbar"><span id="sourceTitle">CHOOSE A SOURCE</span><div><button id="sourcePrev" aria-label="Previous page">←</button><span id="sourcePageCount">—</span><button id="sourceNext" aria-label="Next page">→</button></div></div>
+            
+            
+            <div class="source-zoom-controls" id="sourceZoomControls" hidden>
+  <button type="button" id="sourceZoomOut" aria-label="Zoom out">−</button>
+  <span id="sourceZoomLabel">FIT</span>
+  <button type="button" id="sourceZoomIn" aria-label="Zoom in">+</button>
+  <button type="button" id="sourceZoomFit">FIT</button>
+  <button type="button" id="sourceZoomActual">100%</button>
+</div>
+        <div id="sourceViewport" class="source-viewport"><p>Open a book or upload a document to start reading.</p></div><div id="sourcePaneSplitter" class="source-pane-splitter" role="separator" aria-label="Resize reading area and word playground" aria-orientation="horizontal" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0" title="Drag up or down to resize the reading area. Double-click to reset."><span class="source-splitter-grip" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="source-instructions"><strong>READ / WORD PHYSICS</strong> — Open SOURCES / ARTWORKS to browse the example book. For scanned pages choose RECOGNIZE IMAGE TEXT, then double-click or double-tap a recognized word to drop it into the physics area. Single-click to define; drag a word away to drop it too. Grab loose words with a mouse or finger, rotate, swing and throw them. Words collide and stack; CLEAR LOOSE WORDS resets the playground.</div><div class="source-tools"><label for="sourceLanguage"><span class="ui-icon" aria-hidden="true">◎</span> DICTIONARY LANGUAGE</label><select id="sourceLanguage"><option value="en">English</option><option value="ht">Kreyòl ayisyen / Haitian Creole</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="sw">Kiswahili</option><option value="jam">Jamaican Patwa</option></select><button id="sourceOCR">RECOGNIZE IMAGE TEXT (OCR)</button><button id="sourceClearWords">CLEAR LOOSE WORDS</button><span id="sourceFeedback" role="status"></span></div><div id="sourcePhysics" class="source-physics" aria-label="Loose words physics playground"></div><div class="source-definition" id="sourceDefinition" aria-live="polite">Tap one word to define it. Drag a word off the page into the playground to make it bounce and tumble. Tap again to deselect.</div></main>
+      </div>
+    </div>
+    <div class="video-overlay" id="videoOverlay" aria-hidden="true"><div id="videoFrame"></div><div class="video-float-controls"><button id="videoBack" aria-label="Back to main menu" title="Back to main menu">← MENU</button><button id="videoShuffle" aria-label="Another random video">↻</button><button id="videoClose" aria-label="Close video">×</button></div></div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <!-- Actual settings interface -->
+    <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+        <section class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+
+            <header class="settings-header">
+                <div>
+                    <p class="settings-eyebrow rainbow-text">DIDACTIC-SWARM // CONFIG</p>
+                    <h2 class="settings-title rainbow-text" id="settingsTitle">SETTINGS</h2>
+                </div>
+                <button class="close-settings" id="closeSettings" type="button" aria-label="Close settings">×</button>
+            </header>
+
+            <div class="settings-content">
+
+                <section class="settings-section">
+                    <h3><span class="ui-icon" aria-hidden="true">◐</span> APPEARANCE</h3>
+                    <p class="setting-description">Select a theme.</p>
+
+                    <div class="mode-options" role="group" aria-label="Interface mode">
+                        <button class="mode-button active" id="darkModeButton" type="button" aria-pressed="true">
+                            <span class="mode-icon">◐</span>
+                            <span>DARK</span>
+                        </button>
+                        <button class="mode-button" id="lightModeButton" type="button" aria-pressed="false">
+                            <span class="mode-icon">○</span>
+                            <span>LIGHT</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="settings-section">
+                    <div class="setting-heading-row">
+                        <h3><span class="ui-icon" aria-hidden="true">✧</span> RAINBOW ANIMATION</h3>
+                        <label class="switch">
+                            <input id="rainbowToggle" type="checkbox" checked>
+                            <span class="switch-track"></span>
+                            <span class="visually-hidden">Enable rainbow animation</span>
+                        </label>
+                    </div>
+                    <p class="setting-description">Animate the page gradient.</p>
+
+                    <label class="control-label" for="rainbowSpeed"><span class="ui-icon" aria-hidden="true">◷</span> Animation speed</label>
+                    <div class="range-row">
+                        <input id="rainbowSpeed" type="range" min="2" max="20" value="7" step="1">
+                        <output id="rainbowSpeedValue" for="rainbowSpeed">7s</output>
+                    </div>
+                    <p class="setting-hint">Lower values are faster.</p>
+                </section>
+
+                <section class="settings-section">
+                    <h3><span class="ui-icon" aria-hidden="true">◉</span> RAINBOW COLORS</h3>
+                    <p class="setting-description">Customize the gradient colors.</p>
+
+                    <div class="color-grid">
+                        <label class="color-choice">
+                            <span>COLOR 01</span>
+                            <input type="color" class="rainbow-color" value="#297fba" aria-label="Rainbow color 1">
+                        </label>
+                        <label class="color-choice">
+                            <span>COLOR 02</span>
+                            <input type="color" class="rainbow-color" value="#238c9b" aria-label="Rainbow color 2">
+                        </label>
+                        <label class="color-choice">
+                            <span>COLOR 03</span>
+                            <input type="color" class="rainbow-color" value="#2f9d65" aria-label="Rainbow color 3">
+                        </label>
+                        <label class="color-choice">
+                            <span>COLOR 04</span>
+                            <input type="color" class="rainbow-color" value="#82ad39" aria-label="Rainbow color 4">
+                        </label>
+                        <label class="color-choice">
+                            <span>COLOR 05</span>
+                            <input type="color" class="rainbow-color" value="#c7b43f" aria-label="Rainbow color 5">
+                        </label>
+                        <label class="color-choice">
+                            <span>COLOR 06</span>
+                            <input type="color" class="rainbow-color" value="#c47b32" aria-label="Rainbow color 6">
+                        </label>
+                        <label class="color-choice">
+                            <span>COLOR 07</span>
+                            <input type="color" class="rainbow-color" value="#7760aa" aria-label="Rainbow color 7">
+                        </label>
+                    </div>
+
+                    <div class="rainbow-preview rainbow-text" id="rainbowPreview">
+                        *$# RAINBOW PREVIEW *$#
+                    </div>
+                </section>
+
+                <footer class="settings-footer">
+                    <span id="settingsStatus" aria-live="polite">CONFIGURATION READY</span>
+                    <button class="reset-button" id="resetSettings" type="button">RESET DEFAULTS</button>
+                </footer>
+            </div>
+        </section>
+    </div>
+
+</div>
+</body>
+</html>
