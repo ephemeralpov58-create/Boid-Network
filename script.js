@@ -5,7 +5,7 @@
 // Replace the mystery slot with a local page URL or leave blank.
 const MYSTERY_GAME_URL = "";
 
-const SPOTIFY_URL = "https://open.spotify.com/";
+const SPOTIFY_URL = "https://open.spotify.com/artist/1bUCZz63WDBmtoHaQfj5pr?si=hFKcvNXzRqK3KbFjwuip0Q";
 
 /* =========================================================
    SOCIAL POST LINKS — EDIT ONLY THIS SECTION
